@@ -175,7 +175,7 @@ This loop breaks as soon as it starts, so neither "call check" nor "wait 1" are 
 
 * `WaitFallField` - It waits until the pieces have completed their falling animation before executing the next instruction
 
-* `WaitTurnEnd ` - It waits until a turn has ended before executing the next instruction (every time a piece is dropped onto the board. Nuisance falling also counts as a turn)
+* `WaitTurnEnd` - It waits until a turn has ended before executing the next instruction (every time a piece is dropped onto the board. Nuisance falling also counts as a turn)
 
 * `NextTurn` - It starts the next turn. (Used when SetTutoreal is set to 1. check Puzzle Parameters for more info)
 
