@@ -355,7 +355,7 @@ while
 	wait 1
 loop
 ```
-This script checks if the player made a 3 chain or more. If the player makes a 3 chain or more, it will wait until the turn ends end the tutorial on a cleared state.
+This script checks if the player made a 3 chain or more. If the player makes a 3 chain or more, it will wait until the turn ends and exits the tutorial on a cleared state.
 
 * `GetChainCounter` - Checks the number on the chain counter.
 
@@ -465,7 +465,7 @@ The example above checks every frame if there is no nuisance in the nuisance tra
 
 Commands i haven't categorized yet.
 
-* `SetArrow [X] [X] [direction]` - Draws an arrow on the screen. X and Y are the coordinates of the board itself.  
+* `SetArrow [X] [Y] [direction]` - Draws an arrow on the screen. X and Y are the coordinates of the board itself.  
 ![](https://i.imgur.com/zY9qVjg.png)
 
 The direction determined by the third value can be:
