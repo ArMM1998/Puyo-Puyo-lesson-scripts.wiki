@@ -127,6 +127,8 @@ This checks if the variable loop_count has a value of 5. If it does, it sets the
 
 * `loop` - marks the end of the loop and jumps to the corresponding while command
 
+Something else to note, If the game runs out of instructions to read, it will crash. So it is recommended to have a constant loop in your code. However you need a wait of at least 1 inside your loop, otherwise the game will crash.
+
 Example:
 ```
 while
@@ -134,7 +136,7 @@ while
 	wait 1
 loop
 ```
-This calls a function named "check", waits one turn and jumps back to the call line
+This calls a function named "check", waits one frame and jumps back to the call line
 
 * `break` - jumps to the line after the loop command
 
