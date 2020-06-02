@@ -4,7 +4,7 @@
 
 ### **Functions**
 
-Functions are parts of the code that are represented with a name
+Functions are parts of the code that are represented with a name. They need to be called before they are executed.
 
 ```
 : function
@@ -17,46 +17,22 @@ This declares a function named "function"
 ```
 call function
 ```
-
 This calls the function to be executed.
 
-In order for your code to be executed, you need a function named “phase_puyo_main”. This function will be executed first over any other function, except for "main". However, if you hit escape and retry the puzzle, main will not be executed. It will jump directly to phase_puyo_main  
-If you want to declare variables outside of phase_puyo_main, you need to call it first.
 
-If your “phase_puyo_main” does not have any more instructions for the game to read, it will crash, so it's always good to have a loop (check flow for more info on loops)
+### Special Functions
 
-Example:
-```
-: main
-int timer 1
-;
+These are functions that have special properties. None of these functions need to be called to be executed
 
-: phase_puyo_main
-set timer 1
-while
-wait 1
-loop
-;
-```
-In this script, we create the function called "main" which will be executed first when you start the puzzle. However if you pause the game and hit retry, it will **not** execute "main" first. It will jump directly to "phase_puyo_main"
-So in this case, if we restart the game, the variable called "timer" will not exist. To fix this, we need to call main on "phase_puyo_main"
+* `phase_player_init` - This function is still a bit of a mystery to me. It seems to be executed as soon as the game loads the script. Some commands need to be in this function, otherwise they will not work properly (check puzzle parameters)
 
-Example:
-```
-: main
-int timer 1
-;
+* `phase_landing` - This function is executed every time a puyo has been dropped onto the board.
+This function can be used to check if the player has used a certain amount of pieces.
 
-: phase_puyo_main
-call main
-set timer 1
-while
-wait 1
-loop
-;
-```
-In this example, the variable timer will always be created even if you decide to retry the puzzle.
+* `phase_puyo_main` - This function will be executed automatically. Not sure if it has any other special property.
 
+In order for your code to work you need at least one of these functions.
+I recommend using "phase_puyo_main" to be the main function, since it will be executed automatically, you can use it to call other functions, run checks, set the state of the board, etc.
 
 ***
 
@@ -292,9 +268,9 @@ This results in a "failed" mark.
 
 ***
 
-# Puzzle Parameters
+# Puzzle Parameters and flags
 
-Puzzles have a number of parameters that can be adjusted. Any of these parameters can be changed on the fly.  
+Puzzles have a number of flags and parameters that can be adjusted with these commands. Any of these commands can be changed on the fly unless stated otherwise.  
 
 * `SetColors [number]` - This sets the amount of colors that will be randomly given to the player.
 The value of this parameter can only be 3 4 or 5. If you set it to anything else, the 
@@ -308,11 +284,45 @@ game will crash
 
 * `SetMargin [number]` - Changes the margin time
 
-* `SetRate [number]` - Changes the garbage rate
+* `SetRate [number]` - Changes the garbage rate.
 
-* `SetTutoreal [one or zero]` - If this parameter is on, the next turn will not start automatically (yes, they spelled tutoreal)
+* `SetOjamaTime [?] [amount of nuisance]` - Sets nuisance to the nuisance tray. Unsure of what the first value does.
 
-* `SetOjamaTime [?] [amount of nuisance]` - Sets nuisance to the nuisance tray. Unsure of what the first value does
+Example:
+```SetOjamaTime 0 30```  
+Sets a rock on the nuisance tray (30 individual garbage puyo)  
+![](https://i.imgur.com/SxtqE5B.png)  
+
+* `SetPuyoColors [number of puyo] [set of puyo indexes]` - Sets the list of puyo color that will be given to the player.
+[number of puyo] is the amount of individual puyo colors that will be set. 
+[set of puyo indexes] is the set of puyo colors.  
+
+**NOTE: In order for this command to work properly, it needs to be contained in the phase_player_init function. Otherwise the game will draw 4 random colors, and then replace the rest with the next puyo indexes.  
+Not recommended to be used more than once.**
+
+Example:
+```
+: phase_player_init
+SetPuyoColors 6
+1 1 2 2 3 3
+;
+```
+This sets the next puyo colors to be two reds, two greens and two blues.
+
+* `SetPuyoPattern [number of pieces] [?]` - This command hides all the pieces after the [number of pieces] on the next queue.
+Pieces will still be randomly given to the player, it just won't show anything on the next queue.
+The [?] is a set of "512" numbers. You need to place "512" as many as [number of pieces]. Not sure what the value "512" means or why it's needed.  
+
+**NOTE: It is recommended that this command is contained in phase_player_init, otherwise the game will draw the pieces on the next queue, and as soon as the player gains control, it will hide them as opposed to hiding them from the start
+Not recommended to be used more than once.**
+
+Example:
+```
+SetPuyoPattern 3
+512 512 512
+```
+This example hides the next queue puyo after the first 3 pieces have been given to the player.  
+![](https://i.imgur.com/qIOWxFU.png)
 
 ***
 
@@ -322,7 +332,7 @@ There’s some functions that check for specific things.
 These functions don’t do anything on their own, they can return a value so that you may copy it to a variable.
 Some of these checks cannot be compared on their own and their value has to be stored on a variable in order to compare it.
 
-* `ChkFail` - this function checks if the player has a puyo on the red X. By default it's value is 0, if there's a puyo on the red X then it's value is 1
+* `ChkFail` - this function checks if the player has a puyo on the red X. By default it returns 0, if there's a puyo on the red X then it returns 1
 
 Example:
 ```
@@ -340,7 +350,7 @@ In this example, every frame, the script sets the value of ChkFail to a variable
 
 ![](https://i.imgur.com/YlbqMgk.gif)
 
-* `GetChainCount` - checks the lenght of the chain being popped. It gets the exact chain number as soon as the player pops the trigger
+* `GetChainCount` - Returns the lenght of the chain being popped. It gets the exact chain number as soon as the player pops the trigger.
 
 Example:  
 ```
@@ -357,7 +367,7 @@ loop
 ```
 This script checks if the player made a 3 chain or more. If the player makes a 3 chain or more, it will wait until the turn ends and exits the tutorial on a cleared state.
 
-* `GetChainCounter` - Checks the number on the chain counter.
+* `GetChainCounter` - Returns the number on the chain counter.
 
 This may seem the same as GetChainCount, however GetChainCounter doesn’t get the exact chain length automatically. It counts the chain as it happens
 
@@ -375,7 +385,7 @@ loop
 This script checks if the chain counter is ever “5” If it’s exactly 5, it will add a rock of nuisance in the nuisance tray (Sorry, i couldn’t think of any useful application to this check function)
 
 
-* `GetTotalEraseColorNum [puyo index]` - Checks the total amount of a specific color of puyo the player has cleared 
+* `GetTotalEraseColorNum [puyo index]` - Returns the total amount of a specific color of puyo the player has cleared 
 If puyo index is set to 0, it will check the amount of puyo total the player has cleared.
 
 Example:
@@ -393,7 +403,7 @@ loop
 ```
 In this example, the script checks every frame if the total ammount of red puyo cleared is more than 10. If it's more than 10, it exits the tutorial on a cleared state.
 
-* `GetEraseColorNum` Checks the number of colors being popped at once
+* `GetEraseColorNum` Returns the number of colors being popped at once
 
 Example:  
 ```
@@ -425,7 +435,7 @@ loop
 ```
 This script checks every frame if the player has popped two or more different puyo colors at once. If that is the case, it exits the tutorial on a cleared state.
 
-* `GetPuyoOnField` - Checks the number of available spaces on the board
+* `GetPuyoOnField` - Returns the number of available spaces on the board
 
 Example:  
 ```
@@ -441,7 +451,7 @@ This script checks every frame if there are less than 50 available spaces on the
 
   
 
-* `GetOjamaRemain` - Checks the amount of nuisance on the nuisance tray
+* `GetOjamaRemain` - Returns the amount of nuisance on the nuisance tray
 
 Example:  
 
@@ -457,6 +467,8 @@ while
 loop
 ```
 The example above checks every frame if there is no nuisance in the nuisance tray. If there isn’t, it adds 10
+
+* `CheckFrameSames` - Returns 1 if the puyo covered by squares are popped (Check SetTryFrame)
 
 
 ***
@@ -483,7 +495,7 @@ SetArrow 1 10 1
 * `SetArrowEx [X] [Y] [direction] [?]` - Draws an arrow on the screen where X and Y are the coordinates of the entire screen
 Third value needs to be set to 1, otherwise the arrow won’t be visible. Perhaps the other values have some function Puyo Puyo Champions doesn’t have?
 
-See above for direction value
+See above for direction value.
 
 (This grid is an approximation. Not exact values.)  
 ![](https://i.imgur.com/vgRhuaG.png)
@@ -496,3 +508,46 @@ SetArrowEx 135 185 2 1
 
 * `ClearArrow` - Removes all the arrows drawn on screen
 
+* `SetTryGuide [72 puyo index numbers]` - It draws a guide over the board. It follows the same format as SetFallField.
+
+Example:  
+```
+SetTryGuide
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+5 0 0 0 0 1
+5 5 0 0 1 1
+```  
+
+![](https://i.imgur.com/0qTXy9K.png)
+
+
+* `SetTryFrame [72 values]` - It draws squares over the board. It follows the same format as SetFallField except it doesn't use puyo indexes, just 0 for no square and 1 for square.
+
+
+Example:  
+```
+SetTryFrame
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 1 0 0 1 0
+0 0 0 0 0 0
+0 1 0 0 1 0
+0 0 1 1 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+```   
+
+![](https://i.imgur.com/hq6SPQY.png)
