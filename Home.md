@@ -492,7 +492,7 @@ SetArrow 1 10 1
 ```  
 ![](https://i.imgur.com/IMfHD8H.png)
 
-* `SetArrowEx [X] [Y] [direction] [?]` - Draws an arrow on the screen where X and Y are the coordinates of the entire screen
+* `SetArrowEx [X] [Y] [direction] [?]` - Draws an arrow on the screen where X and Y are the coordinates of the entire screen.  
 Third value needs to be set to 1, otherwise the arrow won’t be visible. Perhaps the other values have some function Puyo Puyo Champions doesn’t have?
 
 See above for direction value.
