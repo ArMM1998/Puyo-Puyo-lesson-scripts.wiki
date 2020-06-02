@@ -282,6 +282,8 @@ game will crash
 
 * `SetFever [one or zero]` - If set to zero, it will disable the fever gauge, however you will still have two red X
 
+* `SetAllClear [one or zero]` - If set to zero, it disables all clear bonus
+
 * `SetFallLevel [number]` - Sets the speed at which the puyo fall. (Seems to range from 0 to 255 but i’m not sure)
 
 * `SetMargin [number]` - Changes the margin time
