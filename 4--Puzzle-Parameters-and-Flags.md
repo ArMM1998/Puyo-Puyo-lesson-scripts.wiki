@@ -12,8 +12,9 @@ game will crash
 
 * `SetFeverCount [number]` - If the player offsets nuisance from their nuisance tray, it will fill the fever gauge by the number this command is set to.
 
-Example:
-`SetFeverCount 7`
+Example:  
+`SetFeverCount 7`  
+
 This fills the fever gauge if the player offsets any nuisance.
 
 * `SetAllClear [one or zero]` - If set to zero, it disables all clear bonus
