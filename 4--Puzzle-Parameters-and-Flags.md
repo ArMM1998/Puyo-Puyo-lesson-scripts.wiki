@@ -1,5 +1,7 @@
 Puzzles have a number of flags and parameters that can be adjusted with these commands. Any of these commands can be changed on the fly unless stated otherwise.  
 
+***
+
 * `SetColors [number]` - This sets the amount of colors that will be randomly given to the player.
 The value of this parameter can only be 3 4 or 5. If you set it to anything else, the 
 game will crash
