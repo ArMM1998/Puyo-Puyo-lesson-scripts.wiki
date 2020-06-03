@@ -1,7 +1,3 @@
-# Basic syntax
-
-***
-
 ### **Functions**
 
 Functions are parts of the code that are represented with a name. They need to be called before they are executed.
