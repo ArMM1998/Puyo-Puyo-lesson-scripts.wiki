@@ -8,6 +8,12 @@ game will crash
 
 * `SetFever [one or zero]` - If set to zero, it will disable the fever gauge, however you will still have two red X
 
+* `SetFeverCount [number]` - If the player offsets nuisance from their nuisance tray, it will fill the fever gauge by the number this command is set to.
+
+Example:
+`SetFeverCount 7`
+This fills the fever gauge if the player offsets any nuisance.
+
 * `SetAllClear [one or zero]` - If set to zero, it disables all clear bonus
 
 * `SetFallLevel [number]` - Sets the speed at which the puyo fall. (Seems to range from 0 to 255 but i’m not sure)
@@ -39,9 +45,14 @@ SetPuyoColors 6
 ```
 This sets the next puyo colors to be two reds, two greens and two blues.
 
-* `SetPuyoPattern [number of pieces] [?]` - This command hides all the pieces after the [number of pieces] on the next queue.
-Pieces will still be randomly given to the player, it just won't show anything on the next queue.
-The [?] is a set of "512" numbers. You need to place "512" as many as [number of pieces]. Not sure what the value "512" means or why it's needed.  
+* `SetPuyoPattern [number of pieces] [shape of the puyo]` - This command hides all the pieces after the [number of pieces] on the next queue.
+Pieces will still be randomly given to the player, they just won't be shown on the next queue.
+
+The [shape of the puyo] determines (unsurprisingly) the shape of the puyo. Below is a list of the possible shapes.  
+
+512 = normal piece 
+768 = L shaped piece
+1024 = big puyo
 
 **NOTE: It is recommended that this command is contained in phase_player_init, otherwise the game will draw the pieces on the next queue, and as soon as the player gains control, it will hide them as opposed to hiding them from the start
 Not recommended to be used more than once.**
@@ -49,7 +60,8 @@ Not recommended to be used more than once.**
 Example:
 ```
 SetPuyoPattern 3
-512 512 512
+512 512 1024
 ```
-This example hides the next queue puyo after the first 3 pieces have been given to the player.  
-![](https://i.imgur.com/qIOWxFU.png)
+This example gives the player two normal pieces and a big puyo. It hides the rest on the next queue.  
+
+![](https://i.imgur.com/kHJh21r.png)
