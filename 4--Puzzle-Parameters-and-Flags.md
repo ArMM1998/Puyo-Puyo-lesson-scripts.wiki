@@ -53,9 +53,11 @@ Pieces will still be randomly given to the player, they just won't be shown on t
 
 The [shape of the puyo] determines (unsurprisingly) the shape of the puyo. Below is a list of the possible shapes.  
 
-512 = normal piece 
-768 = L shaped piece
-1024 = big puyo
+512 = normal piece  
+
+768 = L shaped piece  
+
+1024 = big puyo  
 
 **NOTE: It is recommended that this command is contained in phase_player_init, otherwise the game will draw the pieces on the next queue, and as soon as the player gains control, it will hide them as opposed to hiding them from the start
 Not recommended to be used more than once.**
