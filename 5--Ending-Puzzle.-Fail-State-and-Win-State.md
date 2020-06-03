@@ -1,10 +1,14 @@
-Puzzles can be either cleared or failed.
+Puzzles can be either cleared or failed, these commands determine if the puzzle has been cleared or failed
 
-* `ExitTutorial` - This command finishes the puzzle.
+***
 
 * `SetFailIf` - This sets a flag telling the game that you have failed the puzzle. It Prevents the game from starting the next turn.
 
 * `SetClearIf` - This sets a flag telling the game that you have cleared the puzzle. It prevents the game from starting the next turn
+
+
+* `ExitTutorial` - This command finishes the puzzle.
+
 
 Examples:  
 ```
