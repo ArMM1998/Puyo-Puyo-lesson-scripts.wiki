@@ -1,4 +1,4 @@
-There’s some commands that keep track for specific things. This functions are generally used to keep checks, like for example, how many puyo has the player popped.
+There’s some commands that keep track for specific things. These commands are generally used to keep checks, like for example, how many puyo has the player popped.
 
 These commands don’t do anything on their own, they can return a value so that you may copy it to a variable.
 
