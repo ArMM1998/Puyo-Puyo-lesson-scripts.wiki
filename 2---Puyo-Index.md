@@ -1,5 +1,7 @@
 Some functions use puyo index numbers as parameters to set a specific puyo color or variant.
 
+***
+
 * 0 - Nothing
 
 * 1 - Red
