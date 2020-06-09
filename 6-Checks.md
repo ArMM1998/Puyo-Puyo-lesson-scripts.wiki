@@ -148,7 +148,7 @@ int frames 0
 
 while
 	set frames CheckFrameSames
-	if frames = 0
+	if frames = 1
 		WaitTurnEnd
 		ExitTutorial
 	endif
