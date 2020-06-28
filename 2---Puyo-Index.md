@@ -16,9 +16,9 @@ Some functions use puyo index numbers as parameters to set a specific puyo color
 
 * 6 - Regular Nuisance
 
-* 7 - Hard Nuisance (Shows no graphic)
+* 7 - Hard Nuisance (Shows no graphic, can be "restored" by modifying the skin graphic)
 
-* 8 - ??? (Shows no graphic. Acts like puyo block, however if you set it floating in the air and you hover a piece below it, it will disappear)
+* 8 - ??? (Shows no graphic. Acts like block, however if you set it floating in the air and you hover a piece below it, it will disappear)
 
 * 9 - Ice Red
 
@@ -29,3 +29,5 @@ Some functions use puyo index numbers as parameters to set a specific puyo color
 * 12 - Ice Yellow
 
 * 13 - Ice Purple
+
+* 20 - Block (Shows a corrupted graphic, can be "restored" by modifying the skin graphic)
