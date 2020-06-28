@@ -4,6 +4,25 @@ The field state consists of the puyo currently on the field. This can be changed
 
 * `SetField [78 parameters]` - This command changes the board state instantly without any animation. It accounts for the entire board including the ghost row that’s normally obscured. The 78 parameters it requires are puyo index numbers.
 
+Format: 
+
+```
+SetField
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+```
+
 Example:
 
 ```
