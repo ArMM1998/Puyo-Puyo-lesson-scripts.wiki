@@ -15,23 +15,6 @@ call function
 ```
 This calls the function to be executed.
 
-
-### Special Functions
-
-These are functions that have special properties. None of these functions need to be called to be executed
-
-* `phase_player_init` - This function is still a bit of a mystery to me. It seems to be executed as soon as the game loads the script. Some commands need to be in this function, otherwise they will not work properly (check puzzle parameters)
-
-* `phase_landing` - This function is executed every time a puyo has been dropped onto the board.
-This function can be used to check if the player has used a certain amount of pieces.
-
-* `phase_puyo_main` - This function will be executed automatically. Not sure if it has any other special property.
-
-In order for your code to work you need at least one of these functions.
-I recommend using "phase_puyo_main" to be the main function, since it will be executed automatically, you can use it to call other functions, run checks, set the state of the board, etc.
-
-***
-
 ### **Variables**
 
 Variables are used to store information. In the case of puyo scripts, we can only declare integers (as far as i can tell) so we can only store numbers.
