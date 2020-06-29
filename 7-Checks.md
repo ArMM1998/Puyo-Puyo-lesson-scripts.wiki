@@ -107,19 +107,20 @@ loop
 ```
 This script checks every frame if the player has popped two or more different puyo colors at once. If that is the case, it exits the puzzle on a cleared state.
 
-* `GetPuyoOnField` - Returns the number of available spaces on the board
+* `GetPuyoOnField` - Returns the number of available spaces on the board. It seems to account for two hidden rows (?) If the board is empty, it will return 84
 
 Example:  
 ```
-int totalpuyo 80
+int allclear 0
 while
-	set totalpuyo GetPuyoOnField
-	if totalpuyo < 50
+	set allclear GetPuyoOnField
+	if allclear = 84
+		SetClearIf
 		ExitTutorial
 	endif
 loop
 ```
-This script checks every frame if there are less than 50 available spaces on the board. If there are less than 50, it will end the puzzle (Another one i couldn’t think of a good use for)
+This script checks if the player has performed an all clear, if that is the case, the puzzle is cleared
 
   
 
