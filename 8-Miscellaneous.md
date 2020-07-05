@@ -105,3 +105,21 @@ This displays the third line of text on the first block of 'lesson_try[language]
 * `FadeOut [seconds]` - This fades the screen out to black
 
 * `FadeIn [seconds]` - This fades the screen back in
+
+
+* `RestoreNextPuyo [next puyo?] [puyo set?]` - This seems to restore the next queue colors to a previous set. Not 100% sure how to use it yet.
+
+Example:
+```
+: phase_player_init
+	SetPuyoColors 10
+	1 3 1 3 1 3 1 3 1 3
+;
+
+: phase_fall_start
+	RestoreNextPuyo 0 4
+;
+```
+
+This example gives the player a specific set of puyo colors (red and blue) and everytime the player places a piece down, it will reset back to the first colors of the set.
+I'm not sure 100% why.
