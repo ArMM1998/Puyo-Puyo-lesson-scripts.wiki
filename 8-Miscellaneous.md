@@ -100,3 +100,8 @@ This displays the third line of text on the first block of 'lesson_try[language]
 * `ClearText` - This clears all the text on screen. Including the puzzle title.
 
 ![](https://i.imgur.com/blIjXfn.png)
+
+
+* `FadeOut [seconds]` - This fades the screen out to black
+
+* `FadeIn [seconds]` - This fades the screen back in
