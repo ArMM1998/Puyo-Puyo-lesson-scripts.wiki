@@ -157,3 +157,30 @@ while
 loop
 ```  
 This example checks if the player has popped the puyo marked by a square. If it's been popped, it ends the puzzle
+
+
+* `GetScore` - Returns the total score
+
+Example:
+```  
+int score 0
+set score GetScore
+if score >= 100
+	SetClearIf
+	ExitTutorial
+endif
+```  
+In this example, the puzzle is cleared if the player gets a total score of 100 or more.
+
+* `GetScoreOne` - Returns the score gained with the current pop
+
+Example:
+```  
+int score 0
+set score GetScoreOne
+if score >= 100
+	SetClearIf
+	ExitTutorial
+endif
+```  
+In this example, the puzzle is cleared if the player gets 100 or more score in one pop
