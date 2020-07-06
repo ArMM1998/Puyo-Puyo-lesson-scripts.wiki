@@ -25,11 +25,13 @@ This fills the fever gauge if the player offsets any nuisance.
 
 * `SetRate [number]` - Changes the garbage rate.
 
-* `SetOjamaTime [?] [amount of nuisance]` - Sets nuisance to the nuisance tray. Unsure of what the first value does.
+* `SetOjamaTime [time in seconds] [amount of nuisance]` - Sets nuisance to the nuisance tray.
 
 Example:
-```SetOjamaTime 0 30```  
-Sets a rock on the nuisance tray (30 individual garbage puyo)  
+
+```SetOjamaTime 10 30```  
+
+Sets a rock on the nuisance tray (30 individual garbage puyo) after 10 seconds have passed  
 ![](https://i.imgur.com/SxtqE5B.png)  
 
 * `SetPuyoColors [number of puyo] [set of puyo indexes]` - Sets the list of puyo color that will be given to the player.
@@ -53,11 +55,33 @@ Pieces will still be randomly given to the player, they just won't be shown on t
 
 The [shape of the puyo] determines (unsurprisingly) the shape of the puyo. Below is a list of the possible shapes.  
 
-512 = normal piece  
+512 = Normal piece. Grabs two colors from the set
 
-768 = L shaped piece  
+![](https://i.imgur.com/Xdhl8Kb.png)
 
-1024 = big puyo  
+513 = Split normal piece (for pair colors). Grabs two colors from the set
+
+![](https://i.imgur.com/Tdr8BzE.png)
+
+768 = L shaped piece. Grabs two colors from the set, if all colors match, it will have an L shape, otherwise it will have just a pair shape and an extra puyo.
+
+![](https://i.imgur.com/0ZUJhZn.png)
+
+1155 = L shaped piece with an extra puyo. Grabs two colors, the first one for the L shape, and the second one for the extra puyo.
+
+![](https://i.imgur.com/tl6pUvb.png)
+
+1024 = Big puyo. Grabs only one color.
+
+![](https://i.imgur.com/4ALz6jr.png)
+
+1025 = Double pair. Grabs two colors.
+
+![](https://i.imgur.com/76Z7LRi.png)
+
+1028 = Quartet Puyo. Grabs four colors (can't have two of the same color adyacent and if that's the case in the puyo set, the game will try to compensate for this by changing one of the conflicting colors)
+
+![](https://i.imgur.com/t1FgP3E.png)
 
 **NOTE: It is recommended that this command is contained in phase_player_init, otherwise the game will draw the pieces on the next queue, and as soon as the player gains control, it will hide them as opposed to hiding them from the start
 Not recommended to be used more than once.**
