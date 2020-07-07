@@ -4,25 +4,6 @@ The field state consists of the puyo currently on the field. This can be changed
 
 * `SetField [78 parameters]` - This command changes the board state instantly without any animation. It accounts for the entire board including the ghost row that’s normally obscured. The 78 parameters it requires are puyo index numbers.
 
-Format: 
-
-```
-SetField
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-0 0 0 0 0 0
-```
-
 Example:
 
 ```
@@ -65,5 +46,17 @@ SetFallField
 ```
 Results in the following animation:  
 ![](https://i.imgur.com/EatMPyl.gif)
+
+
+* `SetFallFieldEx [collumns] [rows] [puyo indexes]` - Same as SetFallField, except here you can specify a smaller set of rows and collumns.
+
+Example:  
+```
+SetFallFieldEx 3 2
+1 2 1
+3 4 3
+```  
+Results in the following:  
+![]https://i.imgur.com/MO1fFS7.png)  
 
 * `BreakField` - This command clears the field with an animation
