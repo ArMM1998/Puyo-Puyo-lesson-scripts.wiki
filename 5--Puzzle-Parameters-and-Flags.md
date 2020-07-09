@@ -83,14 +83,14 @@ The [shape of the puyo] determines (unsurprisingly) the shape of the puyo. Below
 
 ![](https://i.imgur.com/t1FgP3E.png)
 
-**NOTE: It is recommended that this command is contained in phase_player_init, otherwise the game will draw the pieces on the next queue, and as soon as the player gains control, it will hide them as opposed to hiding them from the start
+**NOTE: It is recommended that this command is contained in phase_player_init, otherwise the game will draw the pieces on the next queue, and as soon as the player gains control, it will hide them as opposed to hiding them from the start  
 Not recommended to be used more than once.**
 
 Example:
 ```
 SetPuyoPattern 3
-512 512 1024
+1028 1025 1155 
 ```
-This example gives the player two normal pieces and a big puyo. It hides the rest on the next queue.  
+This gives the player a quartet piece, a double pair piece, and an L piece with an extra puyo. It hides the rest.
 
-![](https://i.imgur.com/kHJh21r.png)
+![](https://i.imgur.com/eUOGYda.gif)
