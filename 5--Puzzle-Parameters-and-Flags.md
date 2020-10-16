@@ -25,6 +25,8 @@ This fills the fever gauge if the player offsets any nuisance.
 
 * `SetRate [number]` - Changes the garbage rate.
 
+* `SetEnableTurn [one or zero]` - Zero disables rotating, One enables it.
+
 * `SetOjamaTime [time in seconds] [amount of nuisance]` - Sets nuisance to the nuisance tray.
 
 Example:
@@ -94,3 +96,7 @@ SetPuyoPattern 3
 This gives the player a quartet piece, a double pair piece, and an L piece with an extra puyo. It hides the rest.
 
 ![](https://i.imgur.com/eUOGYda.gif)
+
+* `StopFeverTimer [one or zero]` - One stops the fever mode timer, zero enables it.
+
+* `DecFeverTimer [number]` - Decreases the fever timer by number of frames (not seconds).
