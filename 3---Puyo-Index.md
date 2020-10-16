@@ -18,7 +18,7 @@ Some functions use puyo index numbers as parameters to set a specific puyo color
 
 * 7 - Hard Nuisance (Shows no graphic, can be "restored" by modifying the skin graphic)
 
-* 8 - Sun Puyo (It does not work in Puyo Puyo Champions, as there is no sun puyo in that game. It will show no graphic and if you hover a piece below it, it will disappear)
+* 8 - Sun Puyo (It does not work in Puyo Puyo Champions or puyo tetris, as there is no sun puyo in that game. It will show no graphic and if you hover a piece below it, it will disappear)
 
 * 9 - Ice Red
 
