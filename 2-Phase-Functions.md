@@ -14,8 +14,12 @@ These are functions that are executed without the need to call them.
 
 * `phase_fall_start` - This function is executed when the piece start falling.
 
-* `phase_fever_start` - This function is executed when the player enters fever mode.
+* `phase_fever_start` - This function is executed when the player enters Fever mode.
 
-* `phase_fever_end` - This function is executed when the player exits fever mode.
+* `phase_fever_end` - This function is executed when the player exits Fever mode.
+
+* `phase_fever_chain_start` - This function is executed when a chain starts popping in Fever mode
+
+* `phase_fever_chain_end` - This function is executed when the chain has finished popping in Fever mode
 
 ***
