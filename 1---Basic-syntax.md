@@ -73,11 +73,11 @@ This multiplies the value of turn_count by 2 and then saves it back to myvariabl
 Code flow is how the code flows from the starting point to a final point.
   
 
-* `if` - checks a condition. If true, continues on. If false, jumps to "else". If there's no "else" it continues on below endif
+* `if` - checks a condition. If true, continues on. If false, jumps to "else". If there's no "else" it continues on below endif.
 
-* `else` - marker for "else"
+* `else` - marker for "else".
 
-* `endif` - marker for end of "if" statement
+* `endif` - marker for end of "if" statement.
 
 **Logical Comparisons**
 
@@ -97,9 +97,9 @@ else
 	add loop_count loop_count 1
 endif
 ```
-This checks if the variable loop_count has a value of 5. If it does, it sets the value to 0. If not, it adds 1 to its value
+This checks if the variable loop_count has a value of 5. If it does, it sets the value to 0. If not, it adds 1 to its value.
   
-* `switch [variable]` - Marks the beginning of a switch. The variable will be used to compare it's value and execute the corresponding case
+* `switch [variable]` - Marks the beginning of a switch. The variable will be used to compare it's value and execute the corresponding case.
 
 * `endswitch` - Marks the end of a switch.
 
@@ -128,11 +128,11 @@ If the value of 'chain' doesn't match any case, nothing will be executed.
 
 Switches are a good alternative to 'if' statements if you want to compare the value more than once.
 
-* `wait [number of frames]` - Waits a number of frames before executing the next instruction
+* `wait [number of frames]` - Waits a number of frames before executing the next instruction.
 
-* `while` - It marks the start of the loop
+* `while` - It marks the start of the loop.
 
-* `loop` - marks the end of the loop and jumps to the corresponding while command
+* `loop` - marks the end of the loop and jumps to the corresponding while command.
 
 Something else to note, If the game runs out of instructions to read, it will crash. So it is recommended to have a constant loop in your code. However you need a wait of at least 1 inside your loop, otherwise the game will crash.
 
@@ -143,19 +143,21 @@ while
 	wait 1
 loop
 ```
-This calls a function named "check", waits one frame and jumps back to the call line
+This calls a function named "check", waits one frame and jumps back to the call line.
 
-* `break` - jumps to the line after the loop command
+* `break` - jumps to the line after the loop command.
 
 Example:
 ```
 while
-	break
+	if variable = 1
+		break
+	endif
 	call check
 	wait 1
 loop
 ```
-This loop breaks as soon as it starts, so neither "call check" nor "wait 1" are executed
+This loop will continue until 'variable' has a value of 1.
   
 
 * `WaitFallField` - It waits until the pieces have completed their falling animation before executing the next instruction
