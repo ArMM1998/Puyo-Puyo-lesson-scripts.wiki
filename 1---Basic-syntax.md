@@ -166,6 +166,6 @@ This loop breaks as soon as it starts, so neither "call check" nor "wait 1" are 
 
 ### Comments
 
-In order to make comments to your code you may use '/*' to indicate the start of a comment and '*/' to indicate the end of a comment.
+In order to make comments to your code you may use `/*` to indicate the start of a comment and `*/` to indicate the end of a comment.
 
 `/* this is a comment */`
