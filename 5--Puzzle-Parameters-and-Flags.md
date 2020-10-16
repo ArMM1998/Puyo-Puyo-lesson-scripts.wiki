@@ -100,3 +100,19 @@ This gives the player a quartet piece, a double pair piece, and an L piece with 
 * `StopFeverTimer [one or zero]` - One stops the fever mode timer, zero enables it.
 
 * `DecFeverTimer [number]` - Decreases the fever timer by number of frames (not seconds).
+
+* `RestoreNextPuyo [puyo set index] [piece set index]` - Restores the puyo on the next queue
+'puyo set index' indicates what puyo color in the set it's restoring from. Remember it's 0 indexed.
+'piece set index' indicates what piece shape in the set it's restoring from Remember it's 0 indexed.
+
+Example:
+```
+RestoreNextPuyo 4 2
+```
+![](https://i.imgur.com/GNMXciu.png)  
+
+In this example, it will be restoring a yellow big puyo, because the 5th color in the set is 4 (yellow), and the 3rd piece shape in the set is 1024 (big puyo).
+Don't forget it's 0 indexed!
+
+**NOTE:** If you want to restore the next queue after a specific amount of turns, you need to add 3 extra colors and pieces to the set, otherwise it will not restore them properly.  
+For example, if you want to restore the puyos after 5 turns, you need to have 8 pieces in your set and 10 colors (you may need to accomodate this depending on the type of pieces you're using.)
