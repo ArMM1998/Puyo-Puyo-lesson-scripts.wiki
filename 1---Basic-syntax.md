@@ -163,3 +163,9 @@ This loop breaks as soon as it starts, so neither "call check" nor "wait 1" are 
 * `WaitTurnEnd` - It waits until a turn has ended before executing the next instruction (every time a piece is dropped onto the board. Nuisance falling also counts as a turn)
 
 * `NextTurn` - It starts the next turn. (Used when SetTutoreal is set to 1. check Puzzle Parameters for more info)
+
+### Comments
+
+In order to make comments to your code you may use '/*' to indicate the start of a comment and '*/' to indicate the end of a comment.
+
+`/* this is a comment */`
