@@ -12,7 +12,7 @@ These are functions that are executed without the need to call them.
 
 * `phase_landing` - This function is executed every time a puyo has been dropped onto the board.
 
-* `phase_fall_start` - This function is executed when the piece start falling.
+* `phase_fall_start` - This function is executed when the piece starts falling.
 
 * `phase_fever_start` - This function is executed when the player enters Fever mode.
 
